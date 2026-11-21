@@ -1,0 +1,17 @@
+use sandpiper;
+
+fn main() {
+    let issued = 10.0;
+    let ttl = 8.0;
+    let now = 19.0;
+    let base = 2.0;
+    let ceiling = 16.0;
+    let attempt = 1.0;
+    let result = sandpiper_redeliver(issued, ttl, now, base, ceiling, attempt);
+    if len(result) == 0 { println!("invalid"); return; }
+    let mut i = 0;
+    while i < len(result) {
+        println!(at(result, i));
+        i += 1;
+    }
+}

@@ -1,0 +1,29 @@
+use std::cli;
+use sandpiper;
+
+fn matches(actual: vector, expected: vector) -> bool {
+    if len(actual) != len(expected) { return false; }
+    let mut i = 0;
+    while i < len(expected) {
+        let delta = at(actual, i) - at(expected, i);
+        let limit = 0.000000001 + 0.000000001 * at(expected, i) * at(expected, i) / (1.0 + at(expected, i) * at(expected, i));
+        if !(delta >= -limit && delta <= limit) { return false; }
+        i += 1;
+    }
+    true
+}
+
+fn main() {
+    let infinity = 1.0e300 * 1.0e300;
+    if !matches(sandpiper_redeliver(10.0, 8.0, 19.0, 2.0, 16.0, 1.0), [0, 3, 4]) { stderr_line("case 1 failed"); process_exit(1); }
+    if !matches(sandpiper_redeliver(10.0, 8.0, 22.0, 2.0, 16.0, 1.0), [1, 0, 4]) { stderr_line("case 2 failed"); process_exit(1); }
+    if !matches(sandpiper_redeliver(10.0, 8.0, 12.0, 2.0, 16.0, 0.0), [0, 8, 2]) { stderr_line("case 3 failed"); process_exit(1); }
+    if !matches(sandpiper_redeliver(10.0, 8.0, 9.0, 2.0, 16.0, 0.0), []) { stderr_line("case 4 failed"); process_exit(1); }
+    if !matches(sandpiper_redeliver(infinity, 8.0, 19.0, 2.0, 16.0, 1.0), []) { stderr_line("case 5 failed"); process_exit(1); }
+    if !matches(sandpiper_redeliver(10.0, infinity, 19.0, 2.0, 16.0, 1.0), []) { stderr_line("case 6 failed"); process_exit(1); }
+    if !matches(sandpiper_redeliver(10.0, 8.0, infinity, 2.0, 16.0, 1.0), []) { stderr_line("case 7 failed"); process_exit(1); }
+    if !matches(sandpiper_redeliver(10.0, 8.0, 19.0, infinity, 16.0, 1.0), []) { stderr_line("case 8 failed"); process_exit(1); }
+    if !matches(sandpiper_redeliver(10.0, 8.0, 19.0, 2.0, infinity, 1.0), []) { stderr_line("case 9 failed"); process_exit(1); }
+    if !matches(sandpiper_redeliver(10.0, 8.0, 19.0, 2.0, 16.0, infinity), []) { stderr_line("case 10 failed"); process_exit(1); }
+    println!("passed");
+}
