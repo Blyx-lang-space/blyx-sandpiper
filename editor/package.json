@@ -1,0 +1,57 @@
+{
+  "name": "blyx-sandpiper",
+  "displayName": "Blyx Sandpiper",
+  "description": "Schedule a deterministic redelivery after both lease expiry and retry backoff.",
+  "version": "0.1.0",
+  "publisher": "RahulChaube",
+  "license": "(MIT OR Apache-2.0)",
+  "icon": "logo.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "keywords": [
+    "blyx",
+    "sandpiper",
+    "framework"
+  ],
+  "homepage": "https://www.blyx-lang.space/packages/sandpiper",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-sandpiper.git",
+    "directory": "editor"
+  },
+  "bugs": {
+    "url": "https://github.com/Rahulchaube1/blyx-sandpiper/issues"
+  },
+  "extensionDependencies": [
+    "RahulChaube.blyx-language"
+  ],
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets/framework.json"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "sandpiper.start",
+        "title": "Get started with Sandpiper",
+        "description": "Schedule a deterministic redelivery after both lease expiry and retry backoff.",
+        "steps": [
+          {
+            "id": "run",
+            "title": "Run the Sandpiper example",
+            "description": "Create an empty .blyx file, insert blyx-sandpiper-demo and choose **Blyx: Run File**.\n[Open the documentation](https://www.blyx-lang.space/packages/sandpiper)",
+            "media": {
+              "markdown": "walkthrough.md"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

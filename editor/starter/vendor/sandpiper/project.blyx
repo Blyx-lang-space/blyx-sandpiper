@@ -1,0 +1,33 @@
+use std::cli;
+use console;
+use sandpiper;
+
+fn main() {
+    let argv = cli_args();
+    let count = args_len(argv);
+    if count == 1 && args_at(argv, 0) == "--help" {
+        println!("Schedule a deterministic redelivery after both lease expiry and retry backoff.");
+        println!("Usage: sandpiper issued ttl now base ceiling attempt");
+        println!("Vector arguments are comma-separated; use [] for an empty vector.");
+        return;
+    }
+    let mut result = [];
+    if count == 0 {
+        result = sandpiper_redeliver(10.0, 8.0, 19.0, 2.0, 16.0, 1.0);
+    } else {
+        if count != 6 { stderr_line("Wrong argument count. Use --help."); process_exit(2); }
+        let issued = console_value(args_at(argv, 0));
+        let ttl = console_value(args_at(argv, 1));
+        let now = console_value(args_at(argv, 2));
+        let base = console_value(args_at(argv, 3));
+        let ceiling = console_value(args_at(argv, 4));
+        let attempt = console_value(args_at(argv, 5));
+        result = sandpiper_redeliver(issued, ttl, now, base, ceiling, attempt);
+    }
+    if len(result) == 0 { stderr_line("Invalid input for Sandpiper. See the package input contract."); process_exit(1); }
+    let mut i = 0;
+    while i < len(result) {
+        println!(at(result, i));
+        i += 1;
+    }
+}
