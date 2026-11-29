@@ -6,6 +6,9 @@ Schedule a deterministic redelivery after both lease expiry and retry backoff. T
 
 Redelivery before a worker's lease expires can duplicate work. Make retry time depend on both the lease and the attempt count. [Amazon SQS, visibility timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-sandpiper](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-sandpiper.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-sandpiper)
+
 ## Editor extension
 
 Install **RahulChaube.blyx-sandpiper** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-sandpiper-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/sandpiper#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-sandpiper-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-sandpiper-starter-0.1.0.zip)
