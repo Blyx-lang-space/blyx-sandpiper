@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(sandpiper_batch_header());
+    println!(sandpiper_batch_record("10.0\t8.0\t19.0\t2.0\t16.0\t1.0"));
+    println!(sandpiper_batch_record("10.0\t8.0\t22.0\t2.0\t16.0\t1.0"));
+}

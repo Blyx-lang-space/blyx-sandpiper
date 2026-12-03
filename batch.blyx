@@ -1,0 +1,39 @@
+use std::cli;
+use std::text;
+use std::buffer;
+use sandpiper;
+
+pub fn sandpiper_batch_header() -> str { "issued\tttl\tnow\tbase\tceiling\tattempt" }
+
+// A leading zero marks success. Nonzero status identifies a recoverable input problem.
+pub fn sandpiper_batch_record(row: str) -> vector {
+    let fields = text_split(row, "\t");
+    if args_len(fields) != 6 { return [-1]; }
+    let raw_issued = text_trim(args_at(fields, 0));
+    if !text_is_number(raw_issued) { return [1]; }
+    let issued = text_number(raw_issued);
+    let raw_ttl = text_trim(args_at(fields, 1));
+    if !text_is_number(raw_ttl) { return [2]; }
+    let ttl = text_number(raw_ttl);
+    let raw_now = text_trim(args_at(fields, 2));
+    if !text_is_number(raw_now) { return [3]; }
+    let now = text_number(raw_now);
+    let raw_base = text_trim(args_at(fields, 3));
+    if !text_is_number(raw_base) { return [4]; }
+    let base = text_number(raw_base);
+    let raw_ceiling = text_trim(args_at(fields, 4));
+    if !text_is_number(raw_ceiling) { return [5]; }
+    let ceiling = text_number(raw_ceiling);
+    let raw_attempt = text_trim(args_at(fields, 5));
+    if !text_is_number(raw_attempt) { return [6]; }
+    let attempt = text_number(raw_attempt);
+    let result = sandpiper_redeliver(issued, ttl, now, base, ceiling, attempt);
+    if len(result) == 0 { return [-2]; }
+    let mut receipt = buffer_fill(len(result) + 1, 0.0);
+    let mut i = 0;
+    while i < len(result) {
+        receipt = buffer_set(receipt, i + 1, at(result, i));
+        i += 1;
+    }
+    receipt
+}

@@ -1,0 +1,27 @@
+use std::cli;
+use batch;
+
+fn close_values(actual: vector, expected: vector) -> bool {
+    if len(actual) != len(expected) { return false; }
+    let mut i = 0;
+    while i < len(expected) {
+        let delta = at(actual, i) - at(expected, i);
+        let mut magnitude = at(expected, i);
+        if magnitude < 0.0 { magnitude = -magnitude; }
+        let limit = 0.00000001 * (1.0 + magnitude);
+        if !(delta >= -limit && delta <= limit) { return false; }
+        i += 1;
+    }
+    true
+}
+fn main() {
+    if !close_values(sandpiper_batch_record("10.0\t8.0\t19.0\t2.0\t16.0\t1.0"), [0, 0, 3, 4]) { process_exit(10); }
+    if !close_values(sandpiper_batch_record("10.0\t8.0\t22.0\t2.0\t16.0\t1.0"), [0, 1, 0, 4]) { process_exit(11); }
+    if !close_values(sandpiper_batch_record("10.0\t8.0\t19.0\t2.0\t16.0\t1.0\textra"), [-1]) { process_exit(21); }
+    if !close_values(sandpiper_batch_record("unknown\t8.0\t19.0\t2.0\t16.0\t1.0"), [1]) { process_exit(30); }
+    if !close_values(sandpiper_batch_record("10.0\tunknown\t19.0\t2.0\t16.0\t1.0"), [2]) { process_exit(31); }
+    if !close_values(sandpiper_batch_record("10.0\t8.0\tunknown\t2.0\t16.0\t1.0"), [3]) { process_exit(32); }
+    if !close_values(sandpiper_batch_record("10.0\t8.0\t19.0\tunknown\t16.0\t1.0"), [4]) { process_exit(33); }
+    if !close_values(sandpiper_batch_record("10.0\t8.0\t19.0\t2.0\tunknown\t1.0"), [5]) { process_exit(34); }
+    if !close_values(sandpiper_batch_record("10.0\t8.0\t19.0\t2.0\t16.0\tunknown"), [6]) { process_exit(35); }
+}
