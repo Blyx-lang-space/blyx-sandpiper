@@ -19,4 +19,12 @@ fn main() {
     if args_len(sandpiper_bind_columns("trace_id")) != 0 { process_exit(4); }
     if at(sandpiper_bound_record(binding, "too short"), 0) != -1.0 { process_exit(5); }
     if at(sandpiper_bound_record(args_new(), ""), 0) != -1.0 { process_exit(6); }
+
+    let exported = sandpiper_bind_columns("﻿issued\tttl\tnow\tbase\tceiling\tattempt");
+    let clean = sandpiper_bind_columns("issued\tttl\tnow\tbase\tceiling\tattempt");
+    if args_len(exported) == 0 || args_join(exported, "|") != args_join(clean, "|") { process_exit(41); }
+    let marked_row = sandpiper_bound_record(exported, "10.0\t8.0\t19.0\t2.0\t16.0\t1.0");
+    if len(marked_row) == 0 || at(marked_row, 0) != 0.0 { process_exit(42); }
+    if args_len(sandpiper_bind_columns("issued\t﻿ttl\tnow\tbase\tceiling\tattempt")) != 0 { process_exit(43); }
+    if args_len(sandpiper_bind_columns("﻿﻿issued\tttl\tnow\tbase\tceiling\tattempt")) != 0 { process_exit(44); }
 }
